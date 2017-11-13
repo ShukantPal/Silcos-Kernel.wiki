@@ -1,0 +1,3 @@
+The kernel separates the memory-allocation interface from its allocation-algorithm(s). Buddy allocator is one such allocation-technique which is used in the PMA & VMA (namely KFrameManager & KMemoryManager).
+
+The buddy allocation algorithm is technique which divides the memory into blocks to satisfy memory requests. The kernel uses a binary buddy-allocator, which is not discussed here, with two improvements - 1. Super-blocks & 2. Multiple lists for each block-type. See http://www.cs.au.dk/~gerth/papers/actainformatica05.pdf for details.
