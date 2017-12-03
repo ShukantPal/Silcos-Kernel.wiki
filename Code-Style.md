@@ -1,12 +1,24 @@
-The CircuitKernel uses a specific coding style which is uncommon among the C programmers.
+Since the kernel has switched to C++, coding style has changed and has been updated here also.
+
+## Naming Types
+
+Transparent types must be named in the following fashion - 
+    struct KernelThread;
+    struct Runnable;
+    class RBTree;
+    class BuddyAllocator;
+
+But opaque types should be aliased like this - 
+    struct Handle;
+    typedef struct HANDLE;
 
 ## C & C++ Integration
 
 Although the kernel is built using C++, the C coding style is allowed (for non-core code) and is supported using function-attribute macros - 
 
-    decl_c ret_type PlainCFunctionName(args);
-    import_asm ret_type PlainAsmFunctionName(args);
-    export_asm ret_type PlainCFunctionName(args);
+    decl_c void Main(args);// C-style function
+    import_asm unsigned long ReadMSR(args);// Function implemented in assembly
+    export_asm unsigned long DbgInt(args);// Function exported to another .asm file
 
 Here,
 
