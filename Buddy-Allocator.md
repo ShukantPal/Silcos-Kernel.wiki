@@ -2,15 +2,15 @@
 
 [See http://www.cs.au.dk/~gerth/papers/actainformatica05.pdf for details.]
 
-In the kernel, allocation techniques and the actual memory allocator are separated by well-defined interfaces. The buddy allocator is situated in - **Interface/Memory/BuddyAllocator.hpp & CoreX/Memory/BuddyAllocator.cpp** .
+In the kernel, allocation techniques and the actual memory allocator are separated by well-defined interfaces. The buddy allocator is situated in - '**Interface/Memory/BuddyAllocator.hpp & CoreX/Memory/BuddyAllocator.cpp**' .
 
 ### **BuddyAllocartor**
 
 The BuddyAllocator class unifies the allocation & deallocation techniques into one object. It uses the following data structures -
 
- **1.  Buddy Block Descriptors -** These are C++ structs that contain active-state information about a single-block of memory (i.e. page) and can be inherited also. Thus, the BuddyAllocator uses two fixed variables - **entrySize** which contains the total size of the descriptor, and **entryTable** which points the table of descriptors (given by client) in memory.
+ **1.  Buddy Block Descriptors -** These are C++ structs that contain active-state information about a single-block of memory (i.e. page) and can be inherited also. Thus, the BuddyAllocator uses two fixed variables - **'entrySize'** which contains the total size of the descriptor, and **'entryTable'** which points the table of descriptors (given by client) in memory.
 
- **2. Data related to linked-lists of available buddy-blocks** - There is a list for each (lower-order, upper-order) pair of superblock, each placed in the **blockLists** array. It contains all the list sequentially in the following fashion (for each superblock with orders) -
+ **2. Data related to linked-lists of available buddy-blocks** - There is a list for each (lower-order, upper-order) pair of superblock, each placed in the **'blockLists'** array. It contains all the list sequentially in the following fashion (for each superblock with orders) -
 
 (0,0),
 
