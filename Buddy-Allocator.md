@@ -22,7 +22,7 @@ The BuddyAllocator class unifies the allocation & deallocation techniques into o
 
 (n,0), (n,1), ... (n,n-1), (n,n).
 
-You can think of it as a **_array of arrays where the upper-order is the indice for the top array and lower-order is the indice for the child array, with each child array having upto `upper-order` number of elements._**
+You can think of it as a **_array of arrays where the upper-order is the indice for the top array and lower-order is the indice for the child array, with each child array having upto `upper-order + 1` number of elements._**
 
 Each block-list contains has a corresponding bit associated with it, to indicate if it is empty or contains atleast **one** block. The bits are arranges in a array of **unsigned short** having **highestOrder + 1** elements. Here, **highestOrder** is the maximum allowable request for the allocator (defined by client). In this array **(listInfo)** ,
 
