@@ -10,7 +10,15 @@ The BuddyAllocator class unifies the allocation & deallocation techniques into o
 
  **1.  Buddy Block Descriptors -** These are C++ structs that contain active-state information about a single-block of memory (i.e. page) and can be inherited also. Thus, the BuddyAllocator uses two fixed variables - **entrySize** which contains the total size of the descriptor, and **entryTable** which points the table of descriptors (given by client) in memory.
 
- **2. Data related to linked-lists of available buddy-blocks** - There is a list for each (lower-order, upper-order) pair of superblock, each placed in the **blockLists** array. It contains all the list sequentially in the following fashion (for each superblock with orders) - (0,0), (0,1), (1,1), (0,2), (1,2), (2,2), ... (n,0), (n,1), ... (n,n-1), (n,n). You can think of it as a **_array of arrays where the upper-order is the indice for the top array and lower-order is the indice for the child array, with each child array having upto `upper-order` number of elements._**
+ **2. Data related to linked-lists of available buddy-blocks** - There is a list for each (lower-order, upper-order) pair of superblock, each placed in the **blockLists** array. It contains all the list sequentially in the following fashion (for each superblock with orders) -
+
+(0,0),
+(0,1), (1,1),
+(0,2), (1,2), (2,2),
+...
+(n,0), (n,1), ... (n,n-1), (n,n).
+
+You can think of it as a **_array of arrays where the upper-order is the indice for the top array and lower-order is the indice for the child array, with each child array having upto `upper-order` number of elements._**
 
 Each block-list contains has a corresponding bit associated with it, to indicate if it is empty or contains atleast **one** block. The bits are arranges in a array of **unsigned short** having **highestOrder + 1** elements. Here, **highestOrder** is the maximum allowable request for the allocator (defined by client). In this array **(listInfo)** ,
 
