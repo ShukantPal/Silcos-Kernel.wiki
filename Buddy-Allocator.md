@@ -13,9 +13,13 @@ The BuddyAllocator class unifies the allocation & deallocation techniques into o
  **2. Data related to linked-lists of available buddy-blocks** - There is a list for each (lower-order, upper-order) pair of superblock, each placed in the **blockLists** array. It contains all the list sequentially in the following fashion (for each superblock with orders) -
 
 (0,0),
+
 (0,1), (1,1),
+
 (0,2), (1,2), (2,2),
+
 ...
+
 (n,0), (n,1), ... (n,n-1), (n,n).
 
 You can think of it as a **_array of arrays where the upper-order is the indice for the top array and lower-order is the indice for the child array, with each child array having upto `upper-order` number of elements._**
