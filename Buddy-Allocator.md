@@ -1,6 +1,6 @@
 # Memory Management - Buddy Allocator
 
-[See http://www.cs.au.dk/~gerth/papers/actainformatica05.pdf for details.]
+[See [this] for details.]
 
 In the kernel, allocation techniques and the actual memory allocator are separated by well-defined interfaces. The buddy allocator is situated in - `**Interface/Memory/BuddyAllocator.hpp & CoreX/Memory/BuddyAllocator.cpp**` .
 
