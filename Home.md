@@ -19,6 +19,6 @@ The kernel is composed of various modules which unify to provide executive servi
 **ExecutionManager (com.silcos.circuit.exemgr.*) -** _This module is responsible for high-level task management, threading, deferred interrupts, thread-groups, virtual processors, kernel-to-userspace communication, etc._
 
 ### _**NOTES**_
-**1. The kernel relies on the multiboot specification for getting into its environmental state. For more information, **http://download-mirror.savannah.gnu.org/releases/grub/phcoder/multiboot.pdf is link for its documentation.
+**1. The kernel relies on the multiboot specification for getting into its environmental state. For more information,**http://download-mirror.savannah.gnu.org/releases/grub/phcoder/multiboot.pdf is link for its documentation.
 
 **2. The kernel uses the ELF ABI for loading & linking its modules. Other binary formats are strictly prohibited for specific reasons.**
