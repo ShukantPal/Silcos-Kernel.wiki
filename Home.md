@@ -1,19 +1,24 @@
-CircuitKernel is the name of software project for creating a hybrid-model kernel & eXecutive software for the Silcos OS. This kernel mixes the models of Linux, Windows NT & implements a UDI device driver model. All this things are under/going-to-be development.
+# Silcos Kernel
 
-The CircuitKernel is divided into the following subsystems -
-1. BootService - Responsible for getting the kernel in a proper running state & parsing pre-boot information.
-2. HardwareLayer - Abstracts some hardware-differences in commonly used platform-specific features like pagination
-3. KFrameManager - Responsible for the allocations/deallocations of physical page-frames & is a zone-allocator.
-4. KMemoryManager - Responsible for the allocations/deallocations of kernel pages & is a zone-allocator.
-5. PMemoryManager - Responsible for the management of process address spaces.
-5. KObjectManager - Manages the allocation/deallocation of objects & is a slab-allocator.
-6. KTaskManager (KRUNNABLE) - Manages the interfacing of concurrent code paths (lower-level of threads) to schedulers.
-7. ProcessManager - Manages the creation/sleeping/waking/destruction of processes & their threads, without any IPC.
-8. ThreadManager - Manages thread creation/.../destruction & interfacing of them with the KRUNNABLE.
-9. CoreScheduler & CFS, RR, RT - Responsible for scheduling classes & scheduling for CFS, RR & RT configurations.
-10. KModuleManager - Kernel module manager responsible for loading & dynamic-linking of kernel modules.
+The silcos kernel aims to build a platform for running highly modular and secure systems. Its design allows extensions and modules to be configured in a highly secure and controlled manner, going to the extent of building a in-kernel JIT-framework (in the future). It was and is designed for being compatible with the linux kernel from the user-space, and therefore, compatible with most linux-based applications. It’s main goal is to provide a robust and stable platform for building a operating system, and also giving a common application-framework for all OS software built on top it, therefore, a OS-independent software environment.
+
+This documentation is for developers who have slight knowledge of system programming and the IA32/64 architectures. For in-depth explanation of these techniques refer to osdev.org because here we focus on what makes the kernel uni
+
+## Composition
+
+The kernel is composed of various modules which unify to provide executive services. The following modules are (built-in) required for a complete in-kernel environment - 
+
+Microkernel - This module is the central coordinator for all other pieces of software, and is responsible for low-level hardware configuration, system boot-up, scheduling, memory-allocation, module-loading & binary-file parsing, etc.
+
+ ModuleFramework (com.silcos.circuit.mdfrwk.*) - This module provides basic software utilities like data-structures, Object, new & delete, memory heap and many other abstractions for kernel-applications.
+
+ObjectManager (com.silcos.circuit.obmgr.*) - This module provides high-level object abstractions and organizes active-state objects into a hierarchy allowing them to be accessed by name & automatically destroy them, when no user-space handles exist towards them. It also helps user-space services to communicate through objects & their names.
+
+ResourceManager (com.silcos.circuit.rsmgr.*) - This module is responsible for resource-tracking and allocation techniques like demand-paging, PFRA, page-level management, memory-caches, allocators above KPage & Slab, etc. It also manages the lifecycle of processes and gives various forms of IPC.
+
+ExecutionManager (com.silcos.circuit.exemgr.*) - This module is responsible for high-level task management, threading, deferred interrupts, thread-groups, virtual processors, kernel-to-userspace communication, etc.
 
 ### NOTES
-1. The CircuitKernel relies on the multiboot specification for getting into its environmental state. For more information, http://download-mirror.savannah.gnu.org/releases/grub/phcoder/multiboot.pdf is link for its documentation.
+1. The kernel relies on the multiboot specification for getting into its environmental state. For more information, http://download-mirror.savannah.gnu.org/releases/grub/phcoder/multiboot.pdf is link for its documentation.
 
-2. The CircuitKernel uses the ELF ABI for loading & linking its modules. Other binary formats are strictly prohibited for philosophical reasons. 
+2. The kernel uses the ELF ABI for loading & linking its modules. Other binary formats are strictly prohibited for specific reasons. 
