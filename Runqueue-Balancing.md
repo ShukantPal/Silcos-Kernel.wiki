@@ -5,25 +5,27 @@ The **default (and currently only)** load balancing technique used by the kernel
 At each timer interval, the scheduler calls `RunqueueBalancer::balanceWork(ROUND_ROBIN or CFS or anyother)`.
 
 `
-void RunqueueBalancer::balanceWork(ScheduleClass cls)
-{
-	Domain *rqholder = GetProcessorById(PROCESSOR_ID)->domlink;
+      void RunqueueBalancer::balanceWork(ScheduleClass cls)
+      {
 
-	while(rqholder->parent != NULL)
-	{
-		if(getSystemTime() > rqholder->taskInfo[cls].balanceDelta)
+      	Domain *rqholder = GetProcessorById(PROCESSOR_ID)->domlink;
+
+
+      	while(rqholder->parent != NULL)
+      	{
+      		if(getSystemTime() > rqholder->taskInfo[cls].balanceDelta)
 			balanceWork(cls, rqholder);
-		else
-			Dbg("called");// for debugging purpose (only)
-		rqholder = rqholder->parent;
-	}
-}
+      		else
+      			Dbg("called");// for debugging purpose (only)
+      		rqholder = rqholder->parent;
+      	}
+      }
 `
 
 This function **iterates over the system topology** until it reaches a child of SYSTEM (top-most domain). If a domain is due for balancing it calls `balanceWork(cls, rqholder)` which will **semi-balance the due-for-balancing domain**.
 `
-void RunqueueBalancer::balanceWork(ScheduleClass cls, Domain *client)
-{
+      void RunqueueBalancer::balanceWork(ScheduleClass cls, Domain *client)
+      {
 	Domain *busiest = DomainBinding::findBusiestGroup(cls, client);
 
 	if(!busiest)
@@ -43,7 +45,7 @@ void RunqueueBalancer::balanceWork(ScheduleClass cls, Domain *client)
 	SpinLock(&client->queueLock);
 	client->taskInfo[cls].balanceDelta += client->level * client->level * 64;
 	SpinUnlock(&client->queueLock);
-}
+      }
 `
 **This function doesn't actually balance the two domains by transferring tasks to or from this-cpu.** It will transfer tasks from the idlest to the busiest processor to the destination domain from the source domain. It will also delay the next balance routine.
 
