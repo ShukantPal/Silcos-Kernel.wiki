@@ -51,8 +51,9 @@ This function **iterates over the system topology** until it reaches a child of 
 
 It works by sending a **`RunqueueBalancer::Renounce`** request to the busy processor. That will make it renounce some tasks and send back a reply of type **`RunqueueBalancer::Accept`** with a list of transferred tasks. With the help of **`IPIRequest`** the kernel makes use of _lockless access to processor runqueues. This is done only because the owner CPU accesses only its own runqueue._
 
-`switch(req->type)
-		{
+`
+      switch(req->type)
+      	{
 		case AcceptTasks:
 			RunqueueBalancer::Accept *acc = (RunqueueBalancer::Accept*) req;
 			tcpu->lschedTable[acc->type]->recieve((KTask*) acc->taskList.lMain, (KTask*) acc->taskList.lMain->last,
