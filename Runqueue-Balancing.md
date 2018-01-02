@@ -5,6 +5,7 @@ The **default (and currently only)** load balancing technique used by the kernel
 At each timer interval, the scheduler calls `RunqueueBalancer::balanceWork(ROUND_ROBIN or CFS or anyother)`.
 
 `
+
               void RunqueueBalancer::balanceWork(ScheduleClass cls)
               {
 
@@ -23,6 +24,7 @@ At each timer interval, the scheduler calls `RunqueueBalancer::balanceWork(ROUND
 
 This function **iterates over the system topology** until it reaches a child of SYSTEM (top-most domain). If a domain is due for balancing it calls `balanceWork(cls, rqholder)` which will **semi-balance the due-for-balancing domain**.
 `
+
         void RunqueueBalancer::balanceWork(ScheduleClass cls, Domain *client)
         {
  	        Domain *busiest = DomainBinding::findBusiestGroup(cls, client);
