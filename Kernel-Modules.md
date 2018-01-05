@@ -71,3 +71,7 @@ The kernel modules must follow a certain pattern of linker scripts. The linker s
 _KModuleMain is not required, if the module does not perform any functions on its own and only provides utilities to other kernel software._
 
 _The module MUST PROVIDE A `PT_DYNAMIC` segment for loading the module successfully and **must be a position-independent object file**_
+
+### NO_ENTRY problem with linkers (which are a bit stupid)
+
+If your module does not have any KModuleMain function, and you don't use **ENTRY(...)** in the linker script, then the link editor may make the entry point equal to the first byte in the **.text** section. If you don't want that just to happen, then you should create a symbol **unsigned long NO_ENTRY = 0xDBDAFEFC;**. Then the kernel module loader will not write the entry point...
