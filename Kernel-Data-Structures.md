@@ -39,19 +39,3 @@ Source File - `Util/CircularList.cpp`
 ### Functions
 
 `ClnInsert`, `ClnRemove` - are the functions which insert & remove elements from the circular list. The circular list is better for low memory code, where iteration can start from any node.
-
-## AVL Tree (Adelson-Velskii and Landis Tree)
-
-### Operation
-
-The microkernel also provides a avl-tree, which is a primitive binary search tree. Here, the node's data are **never copied** in the tree so the nodes need not be separated by the data. Thus, it is to be used in the microkernel.
-
-### Files
-
-Header File - `Interface/Util/AVLTree.h`
-
-Source File - `Util/AVLTree.cpp`
-
-### Functions
-
-`AVLInsert`, `AVLDelete`, `AVLSearch` are the functions used for insertion, deletion and searching in the tree.
