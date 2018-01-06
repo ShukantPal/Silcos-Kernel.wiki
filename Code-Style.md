@@ -80,31 +80,39 @@ A class is defined as (source or header) -
        private:
        };
 
-### Function Declaration
+### Method Declaration
 
-A function is declared differently than definition - 
+Documentation should be provided above each declaration of a method. This allows the readers to determine what the code
+does and its proper purpose. It helps in maintaining code and removing legacy code that is not used anywhere else in the
+kernel.
 
-       /**
-        * Function: Class::function OR Function: CGlobalFunction
-        *
-        * Summary:
-        * What does it do? Why does it do?
-        *
-        * Effects:
-        * Changes to be noted by client
-        *
-        * Changes:
-        * Changes done to implementation recently
-        *
-        * NOTE:
-        * Any special notes
-        *
-        * Version:
-        * Since:
-        * Author:
-        */
-       retType functionName(
-                        argType argName, // 2-indentations b/w function & args
-       ){
+Documentation provides a lot of detail about how the method is structured and what algorithm it uses. Newbies will also
+easily understand how the method will use the arguments and what effects will shadow the arguments after calling any method.
 
-       }
+    /**
+     * Method: Class::SubClass::MethodName
+     * Attributes: (optional, possible values are) virtual, interface, huge, deprecated
+     *
+     * Summary:
+     * (Give a brief description on what the method does and
+     * where is it to be used. Limit the amount of columns in the
+     * summary to 80 characters.)
+     *
+     * Args:
+     * argType0 arg0 - describe the role of the argument
+     * argType1 arg1 - ...
+     * argType2 arg2 - ...
+     * ...
+     *
+     * Returns:
+     * tell what the function returns, if non-void;
+     *
+     * Version: No. of major changes done to this method
+     * Since: First version of kernel on which this was implemented
+     * Author: <Documentation Writer>
+     */
+     retType functionName(argType argName)
+     {
+
+     }
+
