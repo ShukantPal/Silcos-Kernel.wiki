@@ -35,15 +35,17 @@ A structure is always typedef-ed, if it is abstract, and is declared as -
      * Attributes: file-only (iff not in header)
      *
      * Summary:
-     * blah-blah-blah
+     * Give a brief description on how the structure is used/to be used.
      *
-     * Version: x.y.z
-     * Since: Circuit X.xy,++
-     * Author: Shukant Pal
+     * Version: ***
+     * Since: Silcos ***
+     * Author: ***
      */
-    struct DataTypeName {
-         VAR_TYPE variableName;
-         struct ChildStruct otherStruct;
+    typedef// (optional)
+    struct DataTypeName
+    {
+         TYPE var0;
+         ChildStruct var1;
     } ABSTRACT_TYPE;/* Used only if the type is opaque! */
 
 Structures are a fundamental part of the coding style, as only they are supported in data structures. The kernel does not (like) use of templates for widely-used classes, thus, the Void *pointer (instead of template-types). All stuff that needs to be stored in a data structure should be organized into a struct declaration.
@@ -73,11 +75,15 @@ A class is defined as (source or header) -
        * Since: Circuit x.yz,++
        * Author: Implementor's Name
        */
-       class ClassName {
+       class ClassName
+       {
        public:
            varType variable;
            retType functionName(args);
+       protected:
+           ClassName(args);
        private:
+           void someMethodMan();
        };
 
 ### Method Declaration
