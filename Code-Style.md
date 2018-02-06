@@ -30,22 +30,20 @@ Here,
 
 A structure is always typedef-ed, if it is abstract, and is declared as -
 
-    /**
-     * Struct: DataTypeName / Type: ABSTRACT_TYPE
-     * Attributes: file-only (iff not in header)
-     *
-     * Summary:
-     * Give a brief description on how the structure is used/to be used.
-     *
-     * Version: ***
-     * Since: Silcos ***
-     * Author: ***
-     */
+    ///
+    /// Given a brief description about this data structure. Use structs
+    /// whenever you are talking about PODs (public ctors & static functions
+    /// allowed in "structs").
+    ///
+    /// @version 1.0
+    /// @since Silcos 3.02
+    /// @author <Author Ka Naam>
+    ///
     typedef// (optional)
     struct DataTypeName
     {
-         TYPE var0;
-         ChildStruct var1;
+         TYPE var0;//! what is this
+         ChildStruct var1;//! wow, what is it
     } ABSTRACT_TYPE;/* Used only if the type is opaque! */
 
 Structures are a fundamental part of the coding style, as only they are supported in data structures. The kernel does not (like) use of templates for widely-used classes, thus, the Void *pointer (instead of template-types). All stuff that needs to be stored in a data structure should be organized into a struct declaration.
@@ -62,19 +60,15 @@ All function names are written in PascalCase for differentiating with C++ class 
 
 A class is defined as (source or header) -
 
-      /**
-       * Class: ClassName
-       *
-       * Summary:
-       * This class implements the management of ....
-       *
-       * Important Functions:
-       * functionName - 
-       *
-       * Version: Version of class
-       * Since: Circuit x.yz,++
-       * Author: Implementor's Name
-       */
+       ///
+       /// Give a brief description about what your class abstracts all
+       /// about. Is it a device/software-component/connector/etc.? Tell
+       /// how other code should use it.
+       ///
+       /// @version 1.0
+       /// @since Silcos 3.02
+       /// @author Shukant Pal
+       ///
        class ClassName
        {
        public:
@@ -88,36 +82,19 @@ A class is defined as (source or header) -
 
 ### Method Declaration
 
-Documentation should be provided above each declaration of a method. This allows the readers to determine what the code
-does and its proper purpose. It helps in maintaining code and removing legacy code that is not used anywhere else in the
-kernel.
+Above each method implementation, the programmer should document what and how the method does what it does. It should be concise and summarize the function. Care should be taken to reduce the number of characters per line to be less than 80 in the documentation and the body. Doxygen syntax is used for documenting now.
 
-Documentation provides a lot of detail about how the method is structured and what algorithm it uses. Newbies will also
-easily understand how the method will use the arguments and what effects will shadow the arguments after calling any method.
-
-    /**
-     * Method: Class::SubClass::MethodName
-     * Attributes: (optional, possible values are) virtual, interface, huge, deprecated
-     *
-     * Summary:
-     * (Give a brief description on what the method does and
-     * where is it to be used. Limit the amount of columns in the
-     * summary to 80 characters.)
-     *
-     * Args:
-     * argType0 arg0 - describe the role of the argument
-     * argType1 arg1 - ...
-     * argType2 arg2 - ...
-     * ...
-     *
-     * Returns:
-     * tell what the function returns, if non-void;
-     *
-     * Version: No. of major changes done to this method
-     * Since: First version of kernel on which this was implemented
-     * Author: <Documentation Writer>
-     */
-     retType functionName(argType argName)
+     ///
+     /// What does your method do? Any errors/exceptions. How do users use
+     /// it and when should they?
+     ///
+     /// @param argName - what is this arg?
+     /// @return - what does this function return?
+     /// @version 1.0
+     /// @since Silcos 3.02
+     /// @author Shukant Pal
+     ///
+     retType Class::method(argType argName)
      {
 
      }
