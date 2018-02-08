@@ -1,0 +1,1 @@
+**ToDo** write about Irq, IrqHandler, LocalIrq, IOAPICIrq after next commit;
