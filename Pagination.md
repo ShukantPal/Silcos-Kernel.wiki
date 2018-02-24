@@ -38,7 +38,7 @@ The kernel supports various functions to control memory paging in a cross-platfo
 
 The KernelHost is supposed to expose an interface for managing page-tables and mapping ranges of virtual addresses to physical addresses in a platform-independent manner. Note that this responsibility does not come under the jurisdiction of the HAL as it is considered primitive and therefore kernel-initialization directly depends on pagination support. This is done through the header `Memory/Pager.h` in which the `struct CONTEXT` is given and various utility function prototypes to manipulate the object.
 
-### Function: EnsureMapping
+#### Function: EnsureMapping
 
 **Module:** KernelHost
 
@@ -66,7 +66,7 @@ The caller can set the flags by which the page-table is to be allocated from the
 
 5. **pgAttr** - attributes of mapping. (see page-transalator)
 
-### Function: EnsureUsability
+#### Function: EnsureUsability
 
 **Module:** KernelHost
 
