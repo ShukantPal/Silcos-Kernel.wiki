@@ -14,19 +14,19 @@ Silcos has a "build" time map of the locations of various **permanent data struc
 
 4. Dynamically-allocable Memory
 
-### Platform Information
+#### Platform Information
 
 This is not being used currently and is reserved. It is intended for use to store architectural information - x2APIC enabled, TSC enabled, etc.
 
-### ACPI Tables & Objects
+#### ACPI Tables & Objects
 
 This memory is intended for use by the kernel's ACPI subsystem. Later it will be shared by drivers (when the kernel finishes). It is used for mapping ACPI tables in non-cacheable memory currently.
 
-### CPU Status Table
+#### CPU Status Table
 
 This region of memory is intended for storing the `struct Processor` and related data structures which are usually accessed only by the owner-CPU. Each CPU gets a 32-KB block in kernel-memory which can be accessed by the `GetProcessorById` and `GetIRQTableById` macros included in `HardwareAbstraction/Processor.h`.
 
-### Dynamically-allocable Memory
+#### Dynamically-allocable Memory
 
 This memory is used for allocating objects & module-segments (plus some other minute purposes). The size of dynamic-memory is decided during boot depending on the amount of physical memory available. The `KMemoryManager` was built to manage this portion of kernel-memory.
 
