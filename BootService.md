@@ -12,7 +12,7 @@ b. The kernel loads the `bsGDTPointer` (boot-strap GDT pointer struct) using the
 
 c. The bounds of the multiboot-information table are stored into the `admMultibootTableStart` and `admMultibootTableEnd`   DWORDs. Note that the `EBX` register holds the address of this table and `[EBX]` holds its size.
 
-d. `InitRuntime_' loads `InitEntrance` into the `EDX` register and jumps off directly to `InitPaging` in `Paging/86InitPaging.asm`. Once pagination is enabled and page-tables have been loaded, the initialization routine will come back to `InitEntrance`.
+d. `InitRuntime_` loads `InitEntrance` into the `EDX` register and jumps off directly to `InitPaging` in `Paging/86InitPaging.asm`. Once pagination is enabled and page-tables have been loaded, the initialization routine will come back to `InitEntrance`.
 
 e. Once paging is enabled and the higher-half kernel is usable, the `InitEntrance` routine loads the `ESP` register with the `KernelStack`'s end.
 
@@ -20,4 +20,4 @@ f. The `LoadMultibootTable` function is called so that the required variables an
 
 g. The C++ global object constructors are called in a loop fashion.
 
-h. The 'Main' function is called to do further initialization.
+h. The `Main` function is called to do further initialization.
