@@ -4,7 +4,7 @@ The silcos kernel aims to build a platform for running highly modular and secure
 
 This documentation is for developers who have slight knowledge of system programming and the IA32/64 architectures. For in-depth explanation of these techniques refer to the [OSDev Wiki](http://wiki.osdev.org/Main_Page) because here we focus on what makes the kernel unique.
 
-## Source Tree
+## Organization of the kernel's source tree
 
 The kernel source is highly organized and divides the kernel code with respect to modules. Each module is compiled and loaded separately at boot time and holds its own responsibility. All builtin modules are dependent on each other and reference external symbols, by using header files in the common `Interface/` folder.
 
@@ -18,25 +18,27 @@ Each `KernelModule` folder contains four subfolders - `Source`, `Compile`, `Buil
 
 **iv) Wiki -** This folder contains various Markdown files for documenting the kernel source externally.
 
-**iv)
-
-## Composition
+## Boot-time kernel modules
 
 The kernel is composed of various modules which unify to provide executive services. The following modules are (built-in) required for a complete in-kernel environment - 
 
-**KernelHost -** _This module initializes the kernel and links all other modules. It essentially hosts the kernel environment and provides the most basic services - memory management facilities. The whole kernel infrastructure is dependent on a reliable memory allocation system and care is taken to remove 99% bugs in it as they will easily take the whole system down. It is the largest module and is the only one to be implemented as a position-independent executable (other modules are shared libraries)._
+**KernelHost -** The KernelHost is responsible for booting the kernel environment and then initializing basic services and all other kernel-modules present at boot-time through the multiboot-protocol. It provides memory-management facilities, basic architecture-support, module loading & symbol support as the most important features. Unlike other modules, the KernelHost is built as a PIE file rather than a shared-library.
 
-**HAL -** _This module abstracts the underlying architectural differences on different machines. It allows other modules to use low-level services of hardware without compromising their platform-independent nature. It generally covers the area of processor-topology, inter-processor interrupts, symmetric multiprocessing & application processor bootup, etc. It was earlier a part of the Microkernel which was split into KernelHost, HAL & ExecutionManager._
+**HAL -** This module is responsible for abstracting away the underlying architectural differences between different hardware platforms and provides other modules with hardware-level services without compromising their platform-independent nature. This services include, but are not restricted to, processor & hardware topology support, ACPI table-parser, symmetric multi-processing support, interrupt & interrupt-controller drivers (.i.e. local and I/O APIC drivers), etc.
 
-**ModuleFramework (com.silcos.circuit.mdfrwk.*) -** _This module provides basic software utilities like data-structures, Object, new & delete, memory heap and many other abstractions for kernel-applications._
+**ModuleFramework -** Supplementing the KernelHost, this module provides various utilities used in programming like data-structures, String, extended debugging support, socket-like connections b/w modules, hashing & encrypting functions, etc.
 
-**ObjectManager (com.silcos.circuit.obmgr.*) -** _This module provides high-level object abstractions and organizes active-state objects into a hierarchy allowing them to be accessed by name & automatically destroy them, when no user-space handles exist towards them. It also helps user-space services to communicate through objects & their names._
+**ObjectManager -** Provides the generic object-handle infrastructure required to maintain all the information present in the system in the form of a hierarchy of objects and export them to user-space application through kernel-calls. It provides object-level communication, object searching & parsing, per-process object management, etc.
 
-**ResourceManager (com.silcos.circuit.rsmgr.*) -** _This module is responsible for resource-tracking and allocation techniques like demand-paging, PFRA, page-level management, memory-caches, allocators above KPage & Slab, etc. It also manages the lifecycle of processes and gives various forms of IPC._
+**ResourceManager -** This module is responsible for resource-tracking and allocation techniques like demand-paging, PFRA, page-level management, memory-caches, allocators above KPage & Slab, etc. It also manages the lifecycle of processes and gives various forms of IPC.
 
-**ExecutionManager (com.silcos.circuit.exemgr.*) -** _This module is responsible for high-level task management, threading, deferred interrupts, thread-groups, virtual processors, kernel-to-userspace communication, etc._ Prior to Silcos 2.05 versions, this module was actually a part of the Microkernel which has been split into three parts (KernelHost & HAL also included).
+**ExecutionManager -** Being responsible for core performance and responsiveness of the system, this module controls the scheduler, tasks, threads, timers, interrupt-handlers, and kernel-calls.
 
 ### _**NOTES**_
 **1. The kernel relies on the multiboot specification for getting into its environmental state. For more information,** http://download-mirror.savannah.gnu.org/releases/grub/phcoder/multiboot.pdf is link for its documentation.
 
 **2. The kernel uses the ELF ABI for loading & linking its modules. Other binary formats are strictly prohibited for specific reasons.**
+
+## Languages used while building the kernel
+
+C++ and intel-syntax assembly is used to build the kernel (with a few exceptions, where the AT&T syntax GAS assembler is used at a few places and inline-assembly in C++). To learn how to build the kernel, check the [Build](https://github.com/SukantPal/Silcos-Kernel/wiki/Build) wiki.
