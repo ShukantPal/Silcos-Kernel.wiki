@@ -1,4 +1,4 @@
-# Memory Pagination
+# Memory pagination
 
 Silcos kernel uses the memory protection and organization technique known as paging. In this technique, each virtual address is mapped to a physical address in blocks known as pages. These pages can be of **various sizes - 4KB and 2MB (IA32, PAE)**. The blocks in physical memory are known as **page-frames** and in virtual memory they are called only **pages**.
 
@@ -61,4 +61,66 @@ The kernel provides a platform-independent interface that allows software to map
 		Pager();
 	};
 
+### Pager::switchSpace()
 
+**Prototype:** `void Pager::switchSpace(MemoryContext *cxt);`
+
+**Description:**
+
+Switches the currently-used memory-context object for mapping pages to page-frames. This is particularly done while switching-processes and remote IPC.
+
+**Parameters:**
+
+`MemoryContext *cxt` - The memory-context object that holds the page-tables for mapping and the configuration-flags to control it.
+
+### Pager::dispose()
+
+**Prototype:** `void Pager::dispose(VirtAddr vadr);`
+
+**Description:**
+
+Unmaps the page holding the given address, whether or not it is page-aligned, so that any future access to it will cause a page-fault in this memory-context. It does not test whether a page-frame was freed before calling it and assumes no memory-leak will occur by doing so.
+
+If the caller needs to free this page-frame, it should called `GetFrames` (`Memory/MemoryTransfer.h`) and serially free each page-frame descriptor in the list.
+
+**Parameters:**
+
+`VirtAddr vadr` - Any address which comes in the boundaries of the given page to be unmapped. This need not be page-aligned.
+
+### Pager::disposeAll()
+
+**Prototype:** `void disposeAll(VirtAddr base, VirtAddr limit)`
+
+**Description:**
+
+Unmaps all the pages in the range `base` to `limit` excluding the latter so that any future access will cause a page-fault in this memory-context. It doesn't check whether the page-frame being ripped was freed or not and assumes no memory leak will occur on doing so. Note that if any huge-page was used in this range, then it will also be unmapped in the same way. If the huge-page is larger then the range (`base`, `limit`) then it may be still unmapped, but the caller should be knowing how things got mapped.
+
+If the caller wants to free the page-frames, it should call `GetFrames` (`Memory/MemoryTransfer.h`) and then free each page-frame in the list serially.
+
+**Parameters:**
+
+`VirtAddr base` - Any address in the first-page to be unmapped, without the need to be page-aligned. This "first-page" may also be a huge-page.
+
+`VirtAddr limit` - Any address in the page after the last-page to be unmapped, without the need to be page-aligned.
+
+### Pager::map()
+
+**Prototype:** `void Pager::map(VirtAddr vadr, PhysAddr padr, unsigned long frFlags, PageAttributes attr);`
+
+**Description:**
+
+Maps the page holding the `vadr` given to the page-frame holding the `padr` given as a small-page. It may allocate a page-table if required in the process, with the allocation flags `frFlags`. The attributes for mapping `attr` will be applied on the entry of the page.
+
+For kernel specific data, the `KernelData` macro is best suited for `attr` and `FLG_ATOMIC` is most used for the `frFlags`. Actually, `frFlags` is used so that initialization routines can get page-tables allocated with special flags like `KF_NOINTR` and `FLG_NOCACHE` to bypass optimization in allocation.
+
+This method is generally called when the kernel requires writes to a specific page-frame to communicate with an device or for some other reason.
+
+**Parameters:**
+
+`VirtAddr vadr` - Any virtual address in the page that needs to be mapped to the page-frame at the moment, and does not need to be page-aligned.
+
+`PhysAddr padr` - Any physical address in the page-frame that is mapped to the page, and does not need to be page-frame-aligned.
+
+`unsigned long frFlags` - Allocation flags for the page-frame allocator if the need to allocate a page-table arises. Normal kernel routines can blindly use `FLG_ATOMIC` for this unless something special is going on.
+
+`PageAttributes attr` - The attributes with which the page is mapped.
