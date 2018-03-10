@@ -89,7 +89,7 @@ If the caller needs to free this page-frame, it should called `GetFrames` (`Memo
 
 ### Pager::disposeAll()
 
-**Prototype:** `void disposeAll(VirtAddr base, VirtAddr limit)`
+**Prototype:** `void disposeAll(VirtAddr base, VirtAddr limit);`
 
 **Description:**
 
@@ -124,3 +124,11 @@ This method is generally called when the kernel requires writes to a specific pa
 `unsigned long frFlags` - Allocation flags for the page-frame allocator if the need to allocate a page-table arises. Normal kernel routines can blindly use `FLG_ATOMIC` for this unless something special is going on.
 
 `PageAttributes attr` - The attributes with which the page is mapped.
+
+## Pager::mapAll()
+
+**Prototype:** `void Pager::mapAll(VirtAddr base, PhysAddr pbase, unsigned size, unsigned allocFlags, PageAttributes attr);`
+
+**Description:**
+
+Maps all the pages in the range 'base' to 'base + size' to the pageframes in the range 'pbase' to 'pbase + size'. This may incorporate usage of huge-pages in ranges that are larger than 2 megabytes, when 'base' and 'pbase' are aligned modulo 2 megabytes. In the scenario when page-tables are required to map the respective addresses, they are taken from the page-frame allocator with `allocFlags`.
