@@ -3,18 +3,20 @@ Since the kernel has switched to C++, coding style has changed and has been upda
 ## Naming Types
 
 Transparent types must be named in the following fashion - 
+
     struct KernelThread;
     struct Runnable;
     class RBTree;
     class BuddyAllocator;
 
 But opaque types should be aliased like this - 
-    struct Handle;
-    typedef struct HANDLE;
+
+    struct ObjectHandle;
+    typedef ObjectHandle HANDLE;
 
 ## C & C++ Integration
 
-Although the kernel is built using C++, the C coding style is allowed (for non-core code) and is supported using function-attribute macros - 
+Although the kernel is built using `C++`, the `C` coding style is allowed (for non-core code) and is supported using function-attribute macros - 
 
     decl_c void Main(args);// C-style function
     import_asm unsigned long ReadMSR(args);// Function implemented in assembly
@@ -22,9 +24,9 @@ Although the kernel is built using C++, the C coding style is allowed (for non-c
 
 Here,
 
-* decl_c means the function is to declared in "C" style and to be used in *.c files.
-* import_asm means the function is implemented in assembly files.
-* export_asm means the function will be used by assembly files.
+* `decl_c` means the function is to declared in "C" style and to be used in *.c files.
+* `import_asm` means the function is implemented in assembly files.
+* `export_asm` means the function will be used by assembly files.
 
 ### Structures
 
