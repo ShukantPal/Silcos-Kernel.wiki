@@ -131,4 +131,16 @@ This method is generally called when the kernel requires writes to a specific pa
 
 **Description:**
 
-Maps all the pages in the range 'base' to 'base + size' to the pageframes in the range 'pbase' to 'pbase + size'. This may incorporate usage of huge-pages in ranges that are larger than 2 megabytes, when 'base' and 'pbase' are aligned modulo 2 megabytes. In the scenario when page-tables are required to map the respective addresses, they are taken from the page-frame allocator with `allocFlags`.
+Maps all the pages in the range `base` to `base + size` to the pageframes in the range `pbase` to `pbase + size`. This may incorporate usage of huge-pages in ranges that are larger than 2 megabytes, when `base` and `pbase` are aligned modulo 2 megabytes. In the scenario when page-tables are required to map the respective addresses, they are taken from the page-frame allocator with `allocFlags`. The mappings are done with the given attributes `attr`.
+
+**Parameters:**
+
+`VirtAddr base` - The address contained in the first page to be mapped to the first pageframe in `pbase`.
+
+`PhysAddr pbase` - The physical address contained in the first page-frame to be mapped to the first page.
+
+`unsigned size` - The amount of memory to be mapped. This should be page-aligned otherwise the page contained the `base + size` address will be lefted unmapped.
+
+`unsigned allocFlags` - In case a page-table has to be allocated, it will be taken from the page-frame allocator using these flags.
+
+`PageAttributes attr` - The mapping attributes for the corresponding pages.
