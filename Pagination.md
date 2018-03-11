@@ -63,7 +63,9 @@ The kernel provides a platform-independent interface that allows software to map
 
 ### Pager::switchSpace()
 
-**Prototype:** `void Pager::switchSpace(MemoryContext *cxt);`
+**Prototype:**
+
+    void Pager::switchSpace(MemoryContext *cxt);
 
 **Description:**
 
@@ -75,7 +77,9 @@ Switches the currently-used memory-context object for mapping pages to page-fram
 
 ### Pager::dispose()
 
-**Prototype:** `void Pager::dispose(VirtAddr vadr);`
+**Prototype:**
+
+    void Pager::dispose(VirtAddr vadr);
 
 **Description:**
 
@@ -89,7 +93,9 @@ If the caller needs to free this page-frame, it should called `GetFrames` (`Memo
 
 ### Pager::disposeAll()
 
-**Prototype:** `void disposeAll(VirtAddr base, VirtAddr limit);`
+**Prototype:**
+
+    void disposeAll(VirtAddr base, VirtAddr limit);
 
 **Description:**
 
@@ -105,7 +111,9 @@ If the caller wants to free the page-frames, it should call `GetFrames` (`Memory
 
 ### Pager::map()
 
-**Prototype:** `void Pager::map(VirtAddr vadr, PhysAddr padr, unsigned long frFlags, PageAttributes attr);`
+**Prototype:**
+
+    void Pager::map(VirtAddr vadr, PhysAddr padr, unsigned long frFlags, PageAttributes attr);
 
 **Description:**
 
@@ -127,7 +135,9 @@ This method is generally called when the kernel requires writes to a specific pa
 
 ### Pager::mapAll()
 
-**Prototype:** `void Pager::mapAll(VirtAddr base, PhysAddr pbase, unsigned size, unsigned allocFlags, PageAttributes attr);`
+**Prototype:**
+
+    void Pager::mapAll(VirtAddr base, PhysAddr pbase, unsigned size, unsigned allocFlags, PageAttributes attr);
 
 **Description:**
 
