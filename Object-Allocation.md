@@ -1,5 +1,3 @@
-# Object Allocation
-
 Currently, the kernel supports only one allocator for per-object allocation. It is the slab allocator.
 
 ### Slab Allocator
