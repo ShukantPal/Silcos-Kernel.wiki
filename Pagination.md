@@ -125,7 +125,7 @@ This method is generally called when the kernel requires writes to a specific pa
 
 `PageAttributes attr` - The attributes with which the page is mapped.
 
-## Pager::mapAll()
+### Pager::mapAll()
 
 **Prototype:** `void Pager::mapAll(VirtAddr base, PhysAddr pbase, unsigned size, unsigned allocFlags, PageAttributes attr);`
 
