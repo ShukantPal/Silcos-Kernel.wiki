@@ -45,18 +45,19 @@ You can download the binutils package source (for LINUX hosts) at [https://gnu.o
 
 Here comes the real build-process -
     
-    # Assumes the source code is at ~/opt/cross/binutils.x.y.z (x,y,z are version numbers)
-    cd $HOME/opt/cross
+    # Assumes the source code is at ~/Silcos-CrossCompile/binutils.x.y.z (x,y,z are version numbers)
+    cd $HOME/Silcos-CrossCompile
     mkdir build-binutils # build directory for the package
+    cd build-binutils
     ../binutils.x.y.z/configure --target=$TARGET --prefix="$PREFIX" --with-sysroot --disable-nls --disable-werror
     make
     make install
 
 ### Building GCC
 
-If you have closed your terminal session after building binutils, you must execute the `export` commands again. Otherwise, continue as we assume the GCC source is located at `~/opt/cross/gcc-x.y.z` where `x`,`y`,`z` are version numbers.
+If you have closed your terminal session after building binutils, you must execute the `export` commands again. Otherwise, continue as we assume the GCC source is located at `~/Silcos-CrossCompile/binutils-x.y.z` where `x`,`y`,`z` are version numbers.
 
-     cd $HOME/opt/cross
+     cd $HOME/Silcos-CrossCompile
      
      #
      # The "is not in the PATH" part should not come in the output, okay. If
