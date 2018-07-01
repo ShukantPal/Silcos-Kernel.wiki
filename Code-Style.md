@@ -90,16 +90,16 @@ A class is defined as (source or header) -
 
 Above each method implementation, the programmer should document what and how the method does what it does. It should be concise and summarize the function. Care should be taken to reduce the number of characters per line to be less than 80 in the documentation and the body. Doxygen syntax is used for documenting now.
 
-     ///
-     /// What does your method do? Any errors/exceptions. How do users use
-     /// it and when should they?
-     ///
-     /// @param argName - what is this arg?
-     /// @return - what does this function return?
-     /// @version 1.0
-     /// @since Silcos 3.02
-     /// @author Shukant Pal
-     ///
+     /**
+      * What does your method do? Any errors/exceptions. How do users use
+      * it and when should they?
+      *
+      * @param argName - what is this arg?
+      * @return - what does this function return?
+      * @version 1.0
+      * @since Silcos 3.02
+      * @author Shukant Pal
+      */
      retType Class::method(argType argName)
      {
 
