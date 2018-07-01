@@ -48,3 +48,11 @@ The Initor module passes arguments to the entry point of the main-module. It mus
 7. `struct KernelSymbol **symbolBuckets` - The KernelHost doesn't use this - but still, it holds any array of `KernelSymbol *` pointers as buckets of an hash-table. Note that the no. of buckets is equal to the global symbol count.
 
 8. `struct KernelModule *modInfoObjs` - An array of `struct KernelModule` object holding information about each module. The count of modules is available in the multiboot-information table.
+
+# Porting the Initor to other hobbyist kernel environments
+
+The booting process of the Silcos kernel is quite generic - you'll have to name your "main" module (the one which will get control first) the "KernelHost" (or modify the code in the Initor) in the `grub.cfg` file. The multiboot information table will hold a entry for this module, whose first 10 letters should be "KernelHost" which identifies it as the "main" module.
+
+The `Initor` module uses a few headers like `<Multiboot2.h>`, and some in `Utils`. Import these in your kernel, so that the Initor can use them.
+
+**Big fat note on C & C++ inter-usage in code: ** The Silcos Initor uses the `_CBUILD` macro before including headers to inform you that it is a C file. If your kernel is built in C, either remove the C++ parts of the headers, or simply add a `#define _CBUILD` at the first of all your C files.
