@@ -8,15 +8,15 @@ On the IA32 architecture, the boot-loader will copy the `Initor` segments at the
 
 The `Initor` module boot process goes as follows, starting from the `IA32/LoadKernel.c` file:
 
-1. All interrupts are disable to check against any spurious interrupts/device-interrupts while the kernel is not ready to handle such advanced features at the moment.
+1. All interrupts are disabled to check against any spurious interrupts/device-interrupts while the kernel is not ready to handle such advanced features at the moment.
 
-2. A default boot-GDT is loaded with three segments - null, kernel-code and kernel-data. Although the boot-loader guarantees, that all segments (code & data) will flat, this is just an extra step of stability - especially, if the kernel environment overwrites the unknown location of the boot-loader's GDT.
+2. A default boot-GDT is loaded with three segments - null, kernel-code and kernel-data. Although the boot-loader guarantees that all segments (code & data) will be flat, this is just an extra step of stability - especially, if the kernel environment overwrites the unknown location of the boot-loader's GDT.
 
 3. The stack-pointer is loaded, to the top of a built-in stack of fixed size (2 or 4-KB).
 
 4. The `LoadKernel` function is called, pushing the arguments passed by the bootloader in the registers.
 
-5. A temporary console is initialized at the 0xB8000 address, whose implementation is copied subset of the `Console.cpp` used in the `KernelHost` module in the `Generic/EarlyConsole.c` file of this module.
+5. A temporary console is initialized at the 0xB8000 address, whose implementation is a copied subset of the `Console.cpp` used in the `KernelHost` module in the `Generic/EarlyConsole.c` file of this module.
 
 6. Multiboot 2 utility functions are initialized by setting the pointer to the first tag and last tag.
 
@@ -34,7 +34,7 @@ The `Initor` module boot process goes as follows, starting from the `IA32/LoadKe
 
 13. The entry point of the module is called based on its signature (given in the `Initor` module wiki).
 
-14. The kernel-host's entry pointer `HostEntry` (@file `Arch/IA32/Boot/Entry.S`) takes over and sets the new stack-pointer in the top of the AUTO_DAT buffer provided by the `Initor` module (see the `Initor` wiki), and the arguments passed by the `Initor` module are copied onto the new stack.
+14. The kernel-host's entry point `HostEntry` (@file `Arch/IA32/Boot/Entry.S`) takes over and sets the new stack-pointer in the top of the AUTO_DAT buffer provided by the `Initor` module (see the `Initor` wiki), and the arguments passed by the `Initor` module are copied onto the new stack.
 
 15. The `EarlyMain` function is called which locates the page-tables and then initializes page-protection. During this process, the execution control jumps to the `CallMain` function after `HostEntry`.
 
