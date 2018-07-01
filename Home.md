@@ -41,4 +41,4 @@ The kernel is composed of various modules which unify to provide executive servi
 
 ## Languages used while building the kernel
 
-C++ and intel-syntax assembly is used to build the kernel (with a few exceptions, where the AT&T syntax GAS assembler is used at a few places and inline-assembly in C++). To learn how to build the kernel, check the [Build](https://github.com/SukantPal/Silcos-Kernel/wiki/Build) wiki.
+C++, C (for Initor module) and AT&T assembly (along with exceptional NASM) is used for creating kernel code. To learn how to build the kernel, check the [Build](https://github.com/SukantPal/Silcos-Kernel/wiki/Build) wiki.
