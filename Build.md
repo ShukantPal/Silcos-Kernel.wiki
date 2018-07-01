@@ -89,9 +89,10 @@ The kernel uses a automatic build system. All you need to do is create a `circui
 
 	menuentry "Silcos"
 	{
-		multiboot2 /boot/circuitk-1.02
+		multiboot2 /boot/Initor
+		module2 /boot/circuitk-1.02 KernelHost
 		module2 /boot/kernel.silcos.hal kernel.silcos.hal
-                module2 /boot/silcos.excmgr
+		module2 /boot/kernel.silcos.excmgr kernel.silcos.excmgr
 		module2 /boot/silcos.obmgr
 		module2 /boot/silcos.mdfrwk
 		module2 /boot/silcos.rsmgr
