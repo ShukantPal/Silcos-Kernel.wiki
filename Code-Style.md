@@ -32,15 +32,15 @@ Here,
 
 A structure is always typedef-ed, if it is abstract, and is declared as -
 
-    ///
-    /// Given a brief description about this data structure. Use structs
-    /// whenever you are talking about PODs (public ctors & static functions
-    /// allowed in "structs").
-    ///
-    /// @version 1.0
-    /// @since Silcos 3.02
-    /// @author <Author Ka Naam>
-    ///
+    /**
+     * Given a brief description about this data structure. Use structs
+     * whenever you are talking about PODs (public ctors & static functions
+     * allowed in "structs").
+     *
+     * @version 1.0
+     * @since Silcos 3.02
+     * @author <Author Ka Naam>
+     *
     typedef// (optional)
     struct DataTypeName
     {
@@ -62,20 +62,24 @@ All function names are written in PascalCase for differentiating with C++ class 
 
 A class is defined as (source or header) -
 
-       ///
-       /// Give a brief description about what your class abstracts all
-       /// about. Is it a device/software-component/connector/etc.? Tell
-       /// how other code should use it.
-       ///
-       /// @version 1.0
-       /// @since Silcos 3.02
-       /// @author Shukant Pal
-       ///
+       /**
+        * Give a brief description about what your class abstracts all
+        * about. Is it a device/software-component/connector/etc.? Tell
+        * how other code should use it.
+        *
+        * @version 1.0
+        * @since Silcos 3.02
+        * @author Shukant Pal
+        */
        class ClassName
        {
        public:
            varType variable;
            retType functionName(args);
+
+           inline ReturnType InlineMethod(Args...) {
+               // You should notice the braces of this inline method
+           }
        protected:
            ClassName(args);
        private:
