@@ -4,20 +4,4 @@ The BootService is responsible for getting the kernel in its environmental state
 
 ## Booting on the IA32 platform
 
-The kernel starts executing code from the file `KernelHost/Source/IA32/Boot/InitRuntime.asm` which initializes the kernel runtime environment. The symbol `InitRuntime` (alias to `InitRuntime`) marks the entry-point of the kernel, although the InitRuntime_ label is used in code. Once the kernel gets control, it follows this procedure -
-
-1. All interrupts for the boot-strap processor are turned off using `CLI` so that any device (like the PIT, PS/2 keyboards, PS/2 mouses, etc.) cannot trigger an interrupt which cannot be handled until the IDT is loaded.
-
-2. The kernel loads the `bsGDTPointer` (boot-strap GDT pointer struct) using the `LGDT` instruction, as the one loaded by the bootloader cannot be trusted upon. All segment-registers are reloaded using the proper segment-selectors - 0x8 is the kernel-code selector and 0x10 is the data selector.
-
-3. The bounds of the multiboot-information table are stored into the `admMultibootTableStart` and `admMultibootTableEnd`   DWORDs. Note that the `EBX` register holds the address of this table and `[EBX]` holds its size.
-
-4. `InitRuntime_` loads `InitEntrance` into the `EDX` register and jumps off directly to `InitPaging` in `Paging/86InitPaging.asm`. Once pagination is enabled and page-tables have been loaded, the initialization routine will come back to `InitEntrance`.
-
-5. Once paging is enabled and the higher-half kernel is usable, the `InitEntrance` routine loads the `ESP` register with the `KernelStack`'s end.
-
-6. The `LoadMultibootTable` function is called so that the required variables and pre-initialization routines can be called.
-
-7. The C++ global object constructors are called in a loop fashion.
-
-8. The `Main` function is called to do further initialization.
+Since the Initor module has been used, the Silcos boot process has significantly changed. The `Initor` module gets loaded at the 0x100000 address by the bootloader, as the kernel - but instead, it actually loads rest of the kernel modules. See the Initor page for more information. TODO: fix this page to add more details
