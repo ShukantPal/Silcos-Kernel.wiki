@@ -4,7 +4,7 @@ The `Initor` module is responsible for setting up the kernel environment before 
 
 ## Kernel Environment Memory
 
-![Silcos_Kernel_Environment.png](https://drive.google.com/open?id=1lFdznAhFJdALbdxPFv-vyOZg2YraX3PG)
+![Silcos_Kernel_Environment.png](https://drive.google.com/open?id=1kx28A7QZde6MPVe61QBm8c20Uy5WY3lj)
 
 The Initor module calculates how much memory the kernel environment will require based on the following information:
 
