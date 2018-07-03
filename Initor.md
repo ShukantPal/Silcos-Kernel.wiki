@@ -4,6 +4,8 @@ The `Initor` module is responsible for setting up the kernel environment before 
 
 ## Kernel Environment Memory
 
+![Silcos_Kernel_Environment.png](https://drive.google.com/open?id=1lFdznAhFJdALbdxPFv-vyOZg2YraX3PG)
+
 The Initor module calculates how much memory the kernel environment will require based on the following information:
 
 1. It will add up the total memory image size of all kernel modules - based on the farthest address used in the kernel module to hold text or data. Each module is given 4-KB spacing to protect against any minor errors.
